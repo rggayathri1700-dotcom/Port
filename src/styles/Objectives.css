@@ -1,0 +1,108 @@
+.objectives {
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  padding: clamp(5rem, 10vw, 8rem) 0;
+}
+
+.objectives__bg {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: -1;
+}
+
+.objectives__rings {
+  position: absolute;
+  width: 600px;
+  height: 600px;
+}
+.objectives__rings span {
+  position: absolute;
+  inset: 0;
+  border: 1px solid rgba(0, 255, 240, 0.1);
+  border-radius: 50%;
+}
+.objectives__rings span:nth-child(1) { animation: ringExpand 6s ease-out infinite; }
+.objectives__rings span:nth-child(2) { animation: ringExpand 6s ease-out infinite 2s; }
+.objectives__rings span:nth-child(3) { animation: ringExpand 6s ease-out infinite 4s; }
+
+@keyframes ringExpand {
+  0% { transform: scale(0.3); opacity: 0; border-color: rgba(255,43,209,0.4); }
+  50% { opacity: 0.6; }
+  100% { transform: scale(1); opacity: 0; border-color: rgba(0,255,240,0.05); }
+}
+
+.objectives__radar {
+  position: absolute;
+  width: 340px;
+  height: 340px;
+  border: 1px solid rgba(176, 38, 255, 0.15);
+  border-radius: 50%;
+  overflow: hidden;
+}
+
+.objectives__radar-sweep {
+  position: absolute;
+  inset: 0;
+  background: conic-gradient(from 0deg, rgba(0,255,240,0.25), transparent 35%);
+  animation: radarSpin 4s linear infinite;
+}
+
+@keyframes radarSpin {
+  to { transform: rotate(360deg); }
+}
+
+.objectives__container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+}
+
+.objectives__icon-wrap {
+  font-size: 3rem;
+  color: var(--neon-pink);
+  margin-bottom: 1.2rem;
+  filter: drop-shadow(0 0 18px rgba(255, 43, 209, 0.5));
+}
+
+.objectives__tag {
+  justify-content: center;
+}
+
+.objectives__heading {
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 800;
+  text-transform: uppercase;
+  margin: 0.6rem 0 2rem;
+}
+
+.objectives__statement {
+  font-family: var(--font-body);
+  font-size: clamp(1.1rem, 2.4vw, 1.55rem);
+  font-style: italic;
+  font-weight: 600;
+  line-height: 1.65;
+  max-width: 780px;
+  color: var(--text-primary);
+  margin-bottom: 2.5rem;
+}
+
+.objectives__tags {
+  display: flex;
+  gap: 0.9rem;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.objectives__pill {
+  padding: 0.6rem 1.3rem;
+  border: 1px solid var(--border-dim);
+  border-radius: 30px;
+  color: var(--neon-cyan);
+  background: rgba(0, 255, 240, 0.04);
+  text-transform: uppercase;
+}

@@ -1,0 +1,98 @@
+.skills__group-title {
+  letter-spacing: 0.18em;
+  color: var(--neon-purple);
+  margin-bottom: 1.5rem;
+}
+
+.skills__lang-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.4rem;
+}
+
+.skill-card {
+  background: rgba(13, 17, 23, 0.55);
+  border: 1px solid var(--border-dim);
+  backdrop-filter: blur(14px);
+  border-radius: var(--radius-md);
+  padding: 2.1rem 1.2rem;
+  text-align: center;
+  transition: box-shadow 0.35s var(--ease-hud), border-color 0.35s, background 0.35s;
+}
+
+.skill-card:hover {
+  border-color: rgba(0, 255, 240, 0.45);
+  box-shadow: 0 0 30px rgba(0, 255, 240, 0.18), inset 0 0 30px rgba(176, 38, 255, 0.06);
+  background: rgba(13, 17, 23, 0.75);
+}
+
+.skill-card__icon {
+  font-size: 2.6rem;
+  margin-bottom: 0.9rem;
+  background: var(--gradient-main);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  display: flex;
+  justify-content: center;
+}
+
+.skill-card__name {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.1rem;
+  margin-bottom: 0.4rem;
+}
+
+.skill-card__level {
+  color: var(--text-muted);
+  font-size: 0.68rem;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.skills__cyber-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+
+.cyber-tag-card {
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+  padding: 1.1rem 1.3rem;
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-sm);
+  background: rgba(10, 13, 18, 0.5);
+  transition: all 0.3s var(--ease-hud);
+}
+
+.cyber-tag-card:hover {
+  background: rgba(255, 43, 209, 0.06);
+  box-shadow: 0 0 20px rgba(255, 43, 209, 0.15);
+  transform: translateX(4px);
+}
+
+.cyber-tag-card__icon {
+  font-size: 1.4rem;
+  color: var(--neon-cyan);
+  flex-shrink: 0;
+}
+
+.cyber-tag-card__name {
+  font-family: var(--font-body);
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: var(--text-primary);
+}
+
+@media (max-width: 900px) {
+  .skills__lang-grid { grid-template-columns: repeat(2, 1fr); }
+  .skills__cyber-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .skills__lang-grid { grid-template-columns: 1fr 1fr; gap: 0.9rem; }
+  .skill-card { padding: 1.5rem 0.8rem; }
+}
